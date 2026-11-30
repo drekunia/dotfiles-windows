@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-11-27T05:15:17.558-00:00",
+	"CreationDate" : "2026-11-30T16:26:06.930-00:00",
 	"Sources" : 
 	[
 		{
@@ -37,10 +37,10 @@
 					"PackageIdentifier" : "Obsidian.Obsidian"
 				},
 				{
-					"PackageIdentifier" : "EpicGames.EpicGamesLauncher"
+					"PackageIdentifier" : "qBittorrent.qBittorrent"
 				},
 				{
-					"PackageIdentifier" : "Google.Chrome"
+					"PackageIdentifier" : "EpicGames.EpicGamesLauncher"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.VCRedist.2010.x64"
@@ -70,13 +70,13 @@
 					"PackageIdentifier" : "Audacity.Audacity"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.GameInput"
+				},
+				{
 					"PackageIdentifier" : "geeksoftwareGmbH.PDF24Creator"
 				},
 				{
 					"PackageIdentifier" : "Adobe.Acrobat.Reader.64-bit"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.GameInput"
 				},
 				{
 					"PackageIdentifier" : "Nvidia.PhysX"
@@ -86,6 +86,9 @@
 				},
 				{
 					"PackageIdentifier" : "calibre.calibre"
+				},
+				{
+					"PackageIdentifier" : "Google.Chrome"
 				},
 				{
 					"PackageIdentifier" : "Klocman.BulkCrapUninstaller"
@@ -109,7 +112,7 @@
 					"PackageIdentifier" : "Ubisoft.Connect"
 				},
 				{
-					"PackageIdentifier" : "qBittorrent.qBittorrent"
+					"PackageIdentifier" : "EpicGames.EpicOnlineServices"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.VCRedist.2013.x64"
@@ -125,9 +128,6 @@
 				},
 				{
 					"PackageIdentifier" : "Microsoft.WindowsSDK.10.0.28000"
-				},
-				{
-					"PackageIdentifier" : "EpicGames.EpicOnlineServices"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.DotNet.AspNetCore.7"
@@ -176,9 +176,6 @@
 				},
 				{
 					"PackageIdentifier" : "Meld.Meld"
-				},
-				{
-					"PackageIdentifier" : "Atlassian.Sourcetree"
 				},
 				{
 					"PackageIdentifier" : "Zoom.Zoom.EXE"
