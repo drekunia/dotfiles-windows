@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-11-30T16:26:06.930-00:00",
+	"CreationDate" : "2026-12-03T19:19:02.001-00:00",
 	"Sources" : 
 	[
 		{
@@ -49,9 +49,6 @@
 					"PackageIdentifier" : "Starship.Starship"
 				},
 				{
-					"PackageIdentifier" : "Anki.Anki"
-				},
-				{
 					"PackageIdentifier" : "GitHub.GitLFS"
 				},
 				{
@@ -73,7 +70,13 @@
 					"PackageIdentifier" : "Microsoft.GameInput"
 				},
 				{
+					"PackageIdentifier" : "Anki.Anki"
+				},
+				{
 					"PackageIdentifier" : "geeksoftwareGmbH.PDF24Creator"
+				},
+				{
+					"PackageIdentifier" : "Google.Chrome"
 				},
 				{
 					"PackageIdentifier" : "Adobe.Acrobat.Reader.64-bit"
@@ -86,9 +89,6 @@
 				},
 				{
 					"PackageIdentifier" : "calibre.calibre"
-				},
-				{
-					"PackageIdentifier" : "Google.Chrome"
 				},
 				{
 					"PackageIdentifier" : "Klocman.BulkCrapUninstaller"
