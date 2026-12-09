@@ -164,6 +164,18 @@ augroup CustomAutocmds
   " Enable spell checking for prose
   autocmd FileType text,markdown,gitcommit,plaintex,typst
         \ setlocal wrap spell
+
+  " 2-space indentation for web, config, and scripting languages
+  autocmd FileType javascript,javascriptreact,typescript,typescriptreact,json,jsonc,css,scss,html,yaml,markdown,toml,xml,graphql,astro,svelte,vue,elixir,ruby,sh,bash,zsh,terraform
+        \ setlocal tabstop=2 shiftwidth=2 softtabstop=2
+
+  " Hard tabs for Makefile and GDScript
+  autocmd FileType make,gdscript
+        \ setlocal noexpandtab
+
+  " Show all whitespaces in Makefile (extends your global listchars with space)
+  autocmd FileType make
+        \ setlocal list listchars=tab:»\ ,space:·,trail:·,nbsp:␣
 augroup END
 
 " --- Keymaps ---
