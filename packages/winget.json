@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-12-11T18:26:12.497-00:00",
+	"CreationDate" : "2026-12-11T23:17:27.861-00:00",
 	"Sources" : 
 	[
 		{
@@ -50,9 +50,6 @@
 				},
 				{
 					"PackageIdentifier" : "GitHub.cli"
-				},
-				{
-					"PackageIdentifier" : "Google.Antigravity"
 				},
 				{
 					"PackageIdentifier" : "Google.AntigravityCLI"
