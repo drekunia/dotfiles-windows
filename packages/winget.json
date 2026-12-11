@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-12-11T17:31:28.283-00:00",
+	"CreationDate" : "2026-12-11T17:52:51.970-00:00",
 	"Sources" : 
 	[
 		{
@@ -14,6 +14,9 @@
 				},
 				{
 					"PackageIdentifier" : "Anki.Anki"
+				},
+				{
+					"PackageIdentifier" : "Anomaly.OpenCode"
 				},
 				{
 					"PackageIdentifier" : "Audacity.Audacity"
