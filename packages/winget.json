@@ -1,6 +1,6 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-12-09T23:51:56.942-00:00",
+	"CreationDate" : "2026-12-11T17:31:28.283-00:00",
 	"Sources" : 
 	[
 		{
@@ -10,214 +10,94 @@
 					"PackageIdentifier" : "7zip.7zip"
 				},
 				{
-					"PackageIdentifier" : "ProgdigySoftwareS.A.R.L.CDisplayEx"
-				},
-				{
-					"PackageIdentifier" : "CrystalDewWorld.CrystalDiskInfo.AoiEdition"
-				},
-				{
-					"PackageIdentifier" : "Git.Git"
-				},
-				{
-					"PackageIdentifier" : "RProject.R"
-				},
-				{
-					"PackageIdentifier" : "Cockos.REAPER"
-				},
-				{
-					"PackageIdentifier" : "OBSProject.OBSStudio"
-				},
-				{
-					"PackageIdentifier" : "VideoLAN.VLC"
-				},
-				{
-					"PackageIdentifier" : "RARLab.WinRAR"
-				},
-				{
-					"PackageIdentifier" : "Obsidian.Obsidian"
-				},
-				{
-					"PackageIdentifier" : "qBittorrent.qBittorrent"
-				},
-				{
-					"PackageIdentifier" : "EpicGames.EpicGamesLauncher"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2010.x64"
-				},
-				{
-					"PackageIdentifier" : "Starship.Starship"
-				},
-				{
-					"PackageIdentifier" : "GitHub.GitLFS"
-				},
-				{
-					"PackageIdentifier" : "PuTTY.PuTTY"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.CLRTypesSQLServer.2019"
-				},
-				{
-					"PackageIdentifier" : "WireGuard.WireGuard"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2008.x64"
-				},
-				{
-					"PackageIdentifier" : "Audacity.Audacity"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.GameInput"
+					"PackageIdentifier" : "Adobe.Acrobat.Reader.64-bit"
 				},
 				{
 					"PackageIdentifier" : "Anki.Anki"
 				},
 				{
-					"PackageIdentifier" : "geeksoftwareGmbH.PDF24Creator"
-				},
-				{
-					"PackageIdentifier" : "Google.Chrome"
-				},
-				{
-					"PackageIdentifier" : "Adobe.Acrobat.Reader.64-bit"
-				},
-				{
-					"PackageIdentifier" : "Nvidia.PhysX"
-				},
-				{
-					"PackageIdentifier" : "GitHub.cli"
-				},
-				{
-					"PackageIdentifier" : "calibre.calibre"
-				},
-				{
-					"PackageIdentifier" : "Klocman.BulkCrapUninstaller"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VisualStudio.Community"
-				},
-				{
-					"PackageIdentifier" : "Tonec.InternetDownloadManager"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.Edge"
-				},
-				{
-					"PackageIdentifier" : "Nvidia.VideoEffectsSDK.20xx-Turing"
-				},
-				{
-					"PackageIdentifier" : "Valve.Steam"
-				},
-				{
-					"PackageIdentifier" : "Ubisoft.Connect"
-				},
-				{
-					"PackageIdentifier" : "EpicGames.EpicOnlineServices"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2013.x64"
-				},
-				{
-					"PackageIdentifier" : "Python.Launcher"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2012.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.7"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.WindowsSDK.10.0.28000"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.AspNetCore.7"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2005.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2008.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2013.x86"
-				},
-				{
-					"PackageIdentifier" : "SpitfireAudioHoldingsLtd.SpitfireAudio"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.XNARedist"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2010.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x64"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2012.x64"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.8"
-				},
-				{
-					"PackageIdentifier" : "Google.Antigravity"
-				},
-				{
-					"PackageIdentifier" : "StablyAI.Orca"
+					"PackageIdentifier" : "Audacity.Audacity"
 				},
 				{
 					"PackageIdentifier" : "Brave.Brave"
 				},
 				{
+					"PackageIdentifier" : "Canva.Affinity"
+				},
+				{
+					"PackageIdentifier" : "Cockos.REAPER"
+				},
+				{
+					"PackageIdentifier" : "CrystalDewWorld.CrystalDiskInfo.AoiEdition"
+				},
+				{
 					"PackageIdentifier" : "Discord.Discord"
+				},
+				{
+					"PackageIdentifier" : "EpicGames.EpicGamesLauncher"
+				},
+				{
+					"PackageIdentifier" : "EpicGames.EpicOnlineServices"
+				},
+				{
+					"PackageIdentifier" : "Git.Git"
+				},
+				{
+					"PackageIdentifier" : "GitHub.GitLFS"
+				},
+				{
+					"PackageIdentifier" : "GitHub.cli"
+				},
+				{
+					"PackageIdentifier" : "Google.Antigravity"
+				},
+				{
+					"PackageIdentifier" : "Google.AntigravityCLI"
+				},
+				{
+					"PackageIdentifier" : "Google.Chrome"
 				},
 				{
 					"PackageIdentifier" : "Google.PlatformTools"
 				},
 				{
+					"PackageIdentifier" : "Klocman.BulkCrapUninstaller"
+				},
+				{
 					"PackageIdentifier" : "Meld.Meld"
-				},
-				{
-					"PackageIdentifier" : "Zoom.Zoom.EXE"
-				},
-				{
-					"PackageIdentifier" : "odin-lang.Odin"
-				},
-				{
-					"PackageIdentifier" : "Roblox.Roblox"
-				},
-				{
-					"PackageIdentifier" : "ZedIndustries.Zed"
-				},
-				{
-					"PackageIdentifier" : "Radiantly.Invisiwind"
-				},
-				{
-					"PackageIdentifier" : "Python.Python.3.15"
-				},
-				{
-					"PackageIdentifier" : "Telegram.TelegramDesktop"
-				},
-				{
-					"PackageIdentifier" : "Canva.Affinity"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.Teams"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.AppInstaller"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.CLRTypesSQLServer.2019"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.DirectX"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.AspNetCore.7"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.7"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.DotNet.DesktopRuntime.8"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.DotNet.Native.Runtime"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.Edge"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.GameInput"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.Outlook"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.Teams"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.UI.Xaml.2.7"
@@ -226,10 +106,49 @@
 					"PackageIdentifier" : "Microsoft.UI.Xaml.2.8"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.VCLibs.14"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.VCLibs.Desktop.14"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.VCLibs.14"
+					"PackageIdentifier" : "Microsoft.VCRedist.2005.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2008.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2008.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2010.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2010.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2012.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2012.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2013.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2013.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VisualStudio.Community"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.WSL"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.1.4"
@@ -250,10 +169,97 @@
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.2"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.WindowsSDK.10.0.28000"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.WindowsTerminal"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.WSL"
+					"PackageIdentifier" : "Microsoft.XNARedist"
+				},
+				{
+					"PackageIdentifier" : "Nvidia.PhysX"
+				},
+				{
+					"PackageIdentifier" : "Nvidia.VideoEffectsSDK.20xx-Turing"
+				},
+				{
+					"PackageIdentifier" : "OBSProject.OBSStudio"
+				},
+				{
+					"PackageIdentifier" : "Obsidian.Obsidian"
+				},
+				{
+					"PackageIdentifier" : "OpenJS.NodeJS.LTS"
+				},
+				{
+					"PackageIdentifier" : "ProgdigySoftwareS.A.R.L.CDisplayEx"
+				},
+				{
+					"PackageIdentifier" : "PuTTY.PuTTY"
+				},
+				{
+					"PackageIdentifier" : "Python.Launcher"
+				},
+				{
+					"PackageIdentifier" : "Python.Python.3.15"
+				},
+				{
+					"PackageIdentifier" : "RARLab.WinRAR"
+				},
+				{
+					"PackageIdentifier" : "RProject.R"
+				},
+				{
+					"PackageIdentifier" : "Radiantly.Invisiwind"
+				},
+				{
+					"PackageIdentifier" : "Roblox.Roblox"
+				},
+				{
+					"PackageIdentifier" : "SpitfireAudioHoldingsLtd.SpitfireAudio"
+				},
+				{
+					"PackageIdentifier" : "StablyAI.Orca"
+				},
+				{
+					"PackageIdentifier" : "Starship.Starship"
+				},
+				{
+					"PackageIdentifier" : "Telegram.TelegramDesktop"
+				},
+				{
+					"PackageIdentifier" : "Tonec.InternetDownloadManager"
+				},
+				{
+					"PackageIdentifier" : "Ubisoft.Connect"
+				},
+				{
+					"PackageIdentifier" : "Valve.Steam"
+				},
+				{
+					"PackageIdentifier" : "VideoLAN.VLC"
+				},
+				{
+					"PackageIdentifier" : "WireGuard.WireGuard"
+				},
+				{
+					"PackageIdentifier" : "ZedIndustries.Zed"
+				},
+				{
+					"PackageIdentifier" : "Zoom.Zoom.EXE"
+				},
+				{
+					"PackageIdentifier" : "calibre.calibre"
+				},
+				{
+					"PackageIdentifier" : "geeksoftwareGmbH.PDF24Creator"
+				},
+				{
+					"PackageIdentifier" : "odin-lang.Odin"
+				},
+				{
+					"PackageIdentifier" : "qBittorrent.qBittorrent"
 				}
 			],
 			"SourceDetails" : 
@@ -268,25 +274,25 @@
 			"Packages" : 
 			[
 				{
-					"PackageIdentifier" : "9NKSQGP7F2NH"
-				},
-				{
-					"PackageIdentifier" : "9WZDNCRFJ3PR"
-				},
-				{
-					"PackageIdentifier" : "9WZDNCRFHVN5"
-				},
-				{
-					"PackageIdentifier" : "9WZDNCRFJBBG"
+					"PackageIdentifier" : "9MSMLRH6LZF3"
 				},
 				{
 					"PackageIdentifier" : "9NBLGGH4R32N"
 				},
 				{
-					"PackageIdentifier" : "9MSMLRH6LZF3"
+					"PackageIdentifier" : "9NKSQGP7F2NH"
 				},
 				{
 					"PackageIdentifier" : "9P7BP5VNWKX5"
+				},
+				{
+					"PackageIdentifier" : "9WZDNCRFHVN5"
+				},
+				{
+					"PackageIdentifier" : "9WZDNCRFJ3PR"
+				},
+				{
+					"PackageIdentifier" : "9WZDNCRFJBBG"
 				}
 			],
 			"SourceDetails" : 
@@ -298,5 +304,5 @@
 			}
 		}
 	],
-	"WinGetVersion" : "1.29.380"
+	"WinGetVersion" : "1.30.320"
 }
