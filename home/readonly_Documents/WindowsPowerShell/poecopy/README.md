@@ -8,7 +8,7 @@ A lightweight PowerShell clipboard watcher for **Path of Exile 1 & 2** that aggr
 
 - **Clipboard or File Mode:** Combine items directly in your clipboard (default) or append them cleanly to a `.txt` file on your Desktop (OneDrive Desktop supported).
 - **Supports `Ctrl+C` and `Ctrl+Alt+C`:** Captures both standard copies and advanced mod descriptions (tiers & roll ranges).
-- **Smart Deduplication (`-NoDuplicates`):** Skips duplicate items and automatically upgrades an existing `Ctrl+C` entry in-place if you re-copy it with `Ctrl+Alt+C` (even when hybrid mods split or reorder).
+- **Smart Deduplication (`-NoDuplicates`):** Skips duplicate items, loads existing items when resuming a `.txt` file across sessions, and automatically upgrades an existing `Ctrl+C` entry in-place if you re-copy it with `Ctrl+Alt+C` (even when hybrid mods split or reorder).
 - **Interactive Controls:** Pause/resume for price-check overlays, manually restore your batch, or auto-restore on exit.
 - **Noise-Free & Resilient:** Ignores non-PoE clipboard text/images and pasted multi-item batches, works across PoE client languages, and retries safely on clipboard or OneDrive file locks.
 - **Cross-Version:** Works on both Windows PowerShell 5.1 and PowerShell 7.
@@ -21,7 +21,7 @@ Paste this once in PowerShell (run it in whichever PowerShell version you normal
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 $dir = Join-Path (Split-Path $PROFILE) "poecopy"
 New-Item -ItemType Directory $dir -Force | Out-Null
-irm "[https://raw.githubusercontent.com/drekunia/dotfiles-windows/main/home/readonly_Documents/WindowsPowerShell/poecopy/poecopy.ps1](https://raw.githubusercontent.com/drekunia/dotfiles-windows/main/home/readonly_Documents/WindowsPowerShell/poecopy/poecopy.ps1)" -OutFile "$dir\poecopy.ps1"
+irm "https://raw.githubusercontent.com/drekunia/dotfiles-windows/main/home/readonly_Documents/WindowsPowerShell/poecopy/poecopy.ps1" -OutFile "$dir\poecopy.ps1"
 if (Test-Path "$dir\poecopy.ps1") {
     $line = '. "$PSScriptRoot\poecopy\poecopy.ps1"'
     if (!(Test-Path $PROFILE) -or !(Select-String $PROFILE -SimpleMatch $line -Quiet)) { Add-Content $PROFILE "`r`n$line" }
@@ -44,7 +44,7 @@ Options can be combined freely.
 | Command / Flag | Description |
 | :--- | :--- |
 | `poecopy` | Clipboard mode (default). Keeps duplicates so identical items (waystones, essences, bases) are all counted. |
-| `-NoDuplicates` | Skips duplicate items and upgrades `Ctrl+C` entries to `Ctrl+Alt+C` when re-copied. |
+| `-NoDuplicates` | Skips duplicate items and upgrades `Ctrl+C` entries to `Ctrl+Alt+C` when re-copied. In file mode, loads existing items from the `.txt` file first so resuming across sessions still avoids duplicates. |
 | `-File` | Saves items to `poe_stash.txt` on your Desktop instead of modifying the clipboard. |
 | `poecopy rings` | Shorthand for `-Name rings`; saves to `poe_rings.txt` on your Desktop. |
 | `-Clear` | Empties the target `.txt` file before starting a new capture session. |
@@ -67,4 +67,18 @@ While `poecopy` is running:
 | `P` | **Pause / Resume** watching (useful before price-checking with overlays like Exiled Exchange 2 so checked items aren't captured). |
 | `R` | **Restore** *(clipboard mode)* — puts your combined item batch back onto the clipboard if you copied unrelated text. |
 | `Q` or `Ctrl+C` | **Stop** watching. In clipboard mode, automatically restores your combined batch if the clipboard was overwritten. |
+
+## Uninstall
+
+Run this in the same PowerShell version you installed it in to delete the `poecopy` folder and remove the loader line from your `$PROFILE`:
+
+```powershell
+Remove-Item (Join-Path (Split-Path $PROFILE) "poecopy") -Recurse -Force -ErrorAction SilentlyContinue
+if (Test-Path $PROFILE) {
+    $line = '. "$PSScriptRoot\poecopy\poecopy.ps1"'
+    $kept = @(Get-Content $PROFILE | Where-Object { "$($_)".Trim() -ne $line })
+    Set-Content -Path $PROFILE -Value $kept
+}
+Remove-Item Alias:poecopy, Function:Watch-PoeCopy -ErrorAction SilentlyContinue
+```
 
