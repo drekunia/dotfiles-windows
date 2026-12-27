@@ -73,4 +73,4 @@ if (Get-Command starship -ErrorAction SilentlyContinue) {
 # ---------------------------------------------------------------------------------
 
 # Copy items from Path of Exile 2 to a text file in Desktop
-. "$PSScriptRoot\poecopy.ps1"
+. "$PSScriptRoot\poecopy\poecopy.ps1"
