@@ -67,3 +67,10 @@ if (Get-Command zoxide -ErrorAction SilentlyContinue) {
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (&starship init powershell)
 }
+
+# ---------------------------------------------------------------------------------
+# Shell Tools
+# ---------------------------------------------------------------------------------
+
+# Copy items from Path of Exile 2 to a text file in Desktop
+. "$PSScriptRoot\poecopy.ps1"
