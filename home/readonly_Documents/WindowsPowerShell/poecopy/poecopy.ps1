@@ -13,13 +13,19 @@ function Watch-PoeCopy {
         [switch]$NoDuplicates
     )
 
-    if (-not ("PoeCopyClipboard" -as [type])) {
+    if (-not ("PoeCopyClipboardV2" -as [type])) {
         Add-Type -TypeDefinition '
             using System;
             using System.Runtime.InteropServices;
             using System.Threading;
 
-            public static class PoeCopyClipboard {
+            public sealed class PoeCopyReadResult {
+                public bool Ok;
+                public string Text;
+                public uint Seq;
+            }
+
+            public static class PoeCopyClipboardV2 {
                 private const uint CF_UNICODETEXT = 13;
                 private const uint GMEM_MOVEABLE = 0x0002;
 
@@ -35,6 +41,12 @@ function Watch-PoeCopy {
                 [DllImport("user32.dll", SetLastError = true)]
                 private static extern bool EmptyClipboard();
 
+                [DllImport("user32.dll")]
+                private static extern bool IsClipboardFormatAvailable(uint format);
+
+                [DllImport("user32.dll", SetLastError = true)]
+                private static extern IntPtr GetClipboardData(uint uFormat);
+
                 [DllImport("user32.dll", SetLastError = true)]
                 private static extern IntPtr SetClipboardData(uint uFormat, IntPtr hMem);
 
@@ -49,6 +61,47 @@ function Watch-PoeCopy {
 
                 [DllImport("kernel32.dll", SetLastError = true)]
                 private static extern IntPtr GlobalFree(IntPtr hMem);
+
+                public static PoeCopyReadResult ReadClipboardText() {
+                    PoeCopyReadResult result = new PoeCopyReadResult();
+                    if (!OpenClipboard(IntPtr.Zero)) {
+                        result.Ok = false;
+                        return result;
+                    }
+
+                    try {
+                        result.Seq = GetClipboardSequenceNumber();
+                        if (!IsClipboardFormatAvailable(CF_UNICODETEXT)) {
+                            result.Ok = true;
+                            result.Text = null;
+                            return result;
+                        }
+
+                        IntPtr hData = GetClipboardData(CF_UNICODETEXT);
+                        if (hData == IntPtr.Zero) {
+                            result.Ok = false;
+                            return result;
+                        }
+
+                        IntPtr ptr = GlobalLock(hData);
+                        if (ptr == IntPtr.Zero) {
+                            result.Ok = false;
+                            return result;
+                        }
+
+                        try {
+                            result.Text = Marshal.PtrToStringUni(ptr);
+                            result.Ok = true;
+                            return result;
+                        }
+                        finally {
+                            GlobalUnlock(hData);
+                        }
+                    }
+                    finally {
+                        CloseClipboard();
+                    }
+                }
 
                 private static bool TrySetClipboardText(string text) {
                     if (text == null) return false;
@@ -267,6 +320,22 @@ function Watch-PoeCopy {
         return $null
     }
 
+    function Clear-FileSafe {
+        param([string]$Path)
+
+        $utf8 = [System.Text.UTF8Encoding]::new($false)
+        for ($i = 0; $i -lt 5; $i++) {
+            try {
+                [System.IO.File]::WriteAllText($Path, "", $utf8)
+                return $true
+            }
+            catch {
+                [System.Threading.Thread]::Sleep(80)
+            }
+        }
+        return $false
+    }
+
     function Add-ItemToFile {
         param(
             [string]$Path,
@@ -325,113 +394,14 @@ function Watch-PoeCopy {
         return $false
     }
 
-    function Write-ItemsToFile {
-        param(
-            [string]$Path,
-            [System.Collections.Generic.List[string]]$AllItems
-        )
-
-        $utf8 = [System.Text.UTF8Encoding]::new($false)
-        $content = if ($AllItems.Count -gt 0) {
-            ($AllItems -join "`r`n`r`n") + "`r`n`r`n"
-        }
-        else {
-            ""
-        }
-
-        for ($i = 0; $i -lt 5; $i++) {
-            try {
-                [System.IO.File]::WriteAllText($Path, $content, $utf8)
-                return $true
-            }
-            catch {
-                [System.Threading.Thread]::Sleep(80)
-            }
-        }
-
-        return $false
-    }
-
-    function Get-ItemKey {
-        param([string]$Text)
-
-        $inv = [System.Globalization.CultureInfo]::InvariantCulture
-        $rawSections = ($Text.Trim() -replace "\r?\n", "`n") -split "(?m)^--------\s*$"
-
-        $normalizedSections = for ($s = 0; $s -lt $rawSections.Count; $s++) {
-            $lines = $rawSections[$s] -split "`n"
-            $mergedOrder = [System.Collections.Generic.List[string]]::new()
-            $numericGroups = @{}
-            $plainLines = [System.Collections.Generic.List[string]]::new()
-
-            foreach ($rawLine in $lines) {
-                $line = $rawLine.Trim()
-                if (-not $line) { continue }
-                if ($line -match '^\{.*\}$') { continue }
-
-                $clean = $line -replace '(?<=\d)\([+-]?\d+(?:\.\d+)?[-\u2013\u2014][+-]?\d+(?:\.\d+)?\)', ''
-                $clean = ($clean -replace '\s*\(unscalable\)', '').Trim()
-                if (-not $clean) { continue }
-
-                if ($s -eq 0) {
-                    $plainLines.Add($clean)
-                    continue
-                }
-
-                $numMatches = [regex]::Matches($clean, '[+-]?\d+(?:\.\d+)?')
-                if ($numMatches.Count -gt 0) {
-                    $template = [regex]::Replace($clean, '[+-]?\d+(?:\.\d+)?', '<<N>>')
-                    $nums = @(foreach ($m in $numMatches) {
-                        [decimal]::Parse($m.Value, $inv)
-                    })
-
-                    if ($numericGroups.ContainsKey($template)) {
-                        $existingNums = $numericGroups[$template]
-                        for ($i = 0; $i -lt $existingNums.Count; $i++) {
-                            $existingNums[$i] += $nums[$i]
-                        }
-                    }
-                    else {
-                        $numericGroups[$template] = $nums
-                        $mergedOrder.Add($template)
-                    }
-                }
-                else {
-                    $plainLines.Add($clean)
-                }
-            }
-
-            if ($s -eq 0) {
-                ($plainLines -join "`n")
-            }
-            else {
-                $sectionOut = [System.Collections.Generic.List[string]]::new()
-                foreach ($tpl in $mergedOrder) {
-                    $vals = $numericGroups[$tpl] | ForEach-Object { $_.ToString("0.####", $inv) }
-                    $sectionOut.Add("$tpl|$($vals -join ',')")
-                }
-                foreach ($pl in $plainLines) {
-                    $sectionOut.Add($pl)
-                }
-                (($sectionOut | Sort-Object) -join "`n")
-            }
-        }
-
-        return (($normalizedSections | Where-Object { $_ }) -join "`n---`n")
-    }
-
-    function Test-HasAdvancedInfo {
-        param([string]$Text)
-        return $Text -match '(?m)^\s*\{.*\}\s*$'
-    }
-
     $saveToFile = $File -or
         $PSBoundParameters.ContainsKey("Name") -or
         $PSBoundParameters.ContainsKey("OutDir") -or
         $PSBoundParameters.ContainsKey("Clear")
 
     $items = [System.Collections.Generic.List[string]]::new()
-    $seenIndices = [System.Collections.Generic.Dictionary[string, System.Collections.Generic.List[int]]]::new()
+    $seen = [System.Collections.Generic.HashSet[string]]::new()
+    $loadedTotal = 0
 
     if ($saveToFile) {
         $fileName = if ($Name) {
@@ -446,57 +416,55 @@ function Watch-PoeCopy {
             "stash"
         }
 
-        if (-not $OutDir) {
+        if ([string]::IsNullOrWhiteSpace($OutDir)) {
             $OutDir = Join-Path $HOME "Desktop"
         }
-        $OutDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir)
-        if (-not (Test-Path -Path $OutDir)) {
-            New-Item -ItemType Directory -Path $OutDir -Force | Out-Null
+
+        try {
+            $OutDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir)
+            [void][System.IO.Directory]::CreateDirectory($OutDir)
+        }
+        catch {
+            Write-Error "Could not create or access directory '$OutDir': $($_.Exception.Message)"
+            return
         }
 
         $outPath = Join-Path $OutDir "poe_$fileName.txt"
 
-        if ($Clear -and (Test-Path $outPath)) {
-            if (-not (Write-ItemsToFile -Path $outPath -AllItems ([System.Collections.Generic.List[string]]::new()))) {
+        if ($Clear -and (Test-Path -LiteralPath $outPath)) {
+            if (-not (Clear-FileSafe -Path $outPath)) {
                 Write-Error "Could not clear '$outPath' (file is locked by another process)."
                 return
             }
         }
-        elseif ($NoDuplicates -and (Test-Path $outPath)) {
+        elseif ($NoDuplicates -and (Test-Path -LiteralPath $outPath)) {
             $existing = Read-FileSafe -Path $outPath
             if ($null -eq $existing) {
                 Write-Error "Could not read '$outPath' (file is locked by another process)."
                 return
             }
             foreach ($normalizedExisting in @(Split-PoeFileItems -RawText $existing)) {
-                $items.Add($normalizedExisting)
-                $idx = $items.Count - 1
-                $key = Get-ItemKey -Text $normalizedExisting
-
-                if (-not $seenIndices.ContainsKey($key)) {
-                    $seenIndices[$key] = [System.Collections.Generic.List[int]]::new()
-                }
-                $seenIndices[$key].Add($idx)
+                $loadedTotal++
+                [void]$seen.Add($normalizedExisting)
             }
         }
     }
 
     $combined = ""
-    $lastSeq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
+    $lastSeq = [PoeCopyClipboardV2]::GetClipboardSequenceNumber()
     $lastWrittenSeq = $lastSeq
     $count = 0
-    $updatedCount = 0
     $paused = $false
     $stopRequested = $false
 
     $target = if ($saveToFile) { $outPath } else { "clipboard" }
     $modeInfo = if ($NoDuplicates) {
-        if ($saveToFile -and $seenIndices.Count -gt 0) {
-            if ($items.Count -ne $seenIndices.Count) {
-                " [no-duplicates, loaded $($seenIndices.Count) unique / $($items.Count) total]"
+        if ($saveToFile -and $seen.Count -gt 0) {
+            if ($loadedTotal -ne $seen.Count) {
+                " [no-duplicates, loaded $($seen.Count) unique / $loadedTotal total]"
             }
             else {
-                " [no-duplicates, loaded $($seenIndices.Count) existing]"
+                " [no-duplicates, loaded $($seen.Count) existing]"
             }
         }
         else {
@@ -522,14 +490,14 @@ function Watch-PoeCopy {
                             Write-Host "[Paused] Clipboard watching paused (press P to resume)" -ForegroundColor DarkYellow
                         }
                         else {
-                            $lastSeq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
+                            $lastSeq = [PoeCopyClipboardV2]::GetClipboardSequenceNumber()
                             Write-Host "[Resumed] Watching clipboard..." -ForegroundColor Cyan
                         }
                     }
                     elseif ($noCtrlAlt -and $keyInfo.Key -eq [ConsoleKey]::R -and -not $saveToFile) {
                         if ($combined) {
-                            if ([PoeCopyClipboard]::SetClipboardText($combined, 5, 40)) {
-                                $lastSeq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
+                            if ([PoeCopyClipboardV2]::SetClipboardText($combined, 5, 40)) {
+                                $lastSeq = [PoeCopyClipboardV2]::GetClipboardSequenceNumber()
                                 $lastWrittenSeq = $lastSeq
                                 Write-Host "[Restored] Copied $($items.Count) item(s) back to clipboard" -ForegroundColor DarkCyan
                             }
@@ -553,81 +521,38 @@ function Watch-PoeCopy {
             if ($stopRequested) { break }
 
             if (-not $paused) {
-                $seq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
+                $seq = [PoeCopyClipboardV2]::GetClipboardSequenceNumber()
                 if ($seq -ne $lastSeq) {
-                    $clipReadOk = $false
-                    try {
-                        $clip = Get-Clipboard -Raw -ErrorAction Stop
-                        $clipReadOk = $true
-                    }
-                    catch {
-                        # Clipboard temporarily locked; retry on next tick
-                    }
-
-                    if ($clipReadOk) {
-                        $lastSeq = $seq
+                    $read = [PoeCopyClipboardV2]::ReadClipboardText()
+                    if ($read.Ok) {
+                        $lastSeq = $read.Seq
+                        $clip = $read.Text
 
                         if ($clip -is [string] -and (Test-PoeItemBlock -Text $clip)) {
                             $normalized = $clip.TrimStart([char]0xFEFF).Trim() -replace "\r?\n", "`r`n"
                             $lines = $normalized -split "`r`n"
-                            $itemName = if ($lines.Count -ge 3) { $lines[2] } else { "Unknown Item" }
+                            $itemName = if ($lines.Count -ge 4 -and $lines[3] -ne '--------') {
+                                "$($lines[2]) ($($lines[3]))"
+                            }
+                            elseif ($lines.Count -ge 3) {
+                                $lines[2]
+                            }
+                            else {
+                                "Unknown Item"
+                            }
 
-                            if ($NoDuplicates) {
-                                $itemKey = Get-ItemKey -Text $normalized
-
-                                if ($seenIndices.ContainsKey($itemKey)) {
-                                    $indices = $seenIndices[$itemKey]
-                                    $toUpgrade = [System.Collections.Generic.List[int]]::new()
-
-                                    if (Test-HasAdvancedInfo -Text $normalized) {
-                                        foreach ($existingIdx in $indices) {
-                                            if (-not (Test-HasAdvancedInfo -Text $items[$existingIdx])) {
-                                                $toUpgrade.Add($existingIdx)
-                                            }
-                                        }
-                                    }
-
-                                    if ($toUpgrade.Count -gt 0) {
-                                        $backups = @{}
-                                        foreach ($existingIdx in $toUpgrade) {
-                                            $backups[$existingIdx] = $items[$existingIdx]
-                                            $items[$existingIdx] = $normalized
-                                        }
-
-                                        if ($saveToFile) {
-                                            if (-not (Write-ItemsToFile -Path $outPath -AllItems $items)) {
-                                                foreach ($existingIdx in $toUpgrade) {
-                                                    $items[$existingIdx] = $backups[$existingIdx]
-                                                }
-                                                Write-Host "[Warn] File busy; could not save upgrade for $itemName (copy again to retry)" -ForegroundColor DarkYellow
-                                                continue
-                                            }
-                                        }
-                                        else {
-                                            $combined = $items -join "`r`n`r`n"
-                                            if ([PoeCopyClipboard]::SetClipboardText($combined, 5, 40)) {
-                                                $lastSeq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
-                                                $lastWrittenSeq = $lastSeq
-                                            }
-                                            else {
-                                                Write-Host "[Warn] Clipboard busy; upgrade kept in memory (press R to restore)" -ForegroundColor DarkYellow
-                                            }
-                                        }
-
-                                        $updatedCount++
-                                        Write-Host "[Updated] Upgraded with mod details: $itemName" -ForegroundColor DarkCyan
+                            if ($NoDuplicates -and $seen.Contains($normalized)) {
+                                Write-Host "[Skipped] Duplicate: $itemName" -ForegroundColor DarkGray
+                                if (-not $saveToFile -and $combined) {
+                                    if ([PoeCopyClipboardV2]::SetClipboardText($combined, 5, 40)) {
+                                        $lastSeq = [PoeCopyClipboardV2]::GetClipboardSequenceNumber()
+                                        $lastWrittenSeq = $lastSeq
                                     }
                                     else {
-                                        Write-Host "[Skipped] Duplicate: $itemName" -ForegroundColor DarkGray
-                                        if (-not $saveToFile -and $combined) {
-                                            if ([PoeCopyClipboard]::SetClipboardText($combined, 5, 40)) {
-                                                $lastSeq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
-                                                $lastWrittenSeq = $lastSeq
-                                            }
-                                        }
+                                        Write-Host "[Warn] Clipboard busy; press R to restore" -ForegroundColor DarkYellow
                                     }
-                                    continue
                                 }
+                                continue
                             }
 
                             if ($saveToFile) {
@@ -636,22 +561,17 @@ function Watch-PoeCopy {
                                     continue
                                 }
                                 if ($NoDuplicates) {
-                                    $items.Add($normalized)
-                                    $newList = [System.Collections.Generic.List[int]]::new()
-                                    $newList.Add($items.Count - 1)
-                                    $seenIndices[$itemKey] = $newList
+                                    [void]$seen.Add($normalized)
                                 }
                             }
                             else {
                                 $items.Add($normalized)
                                 if ($NoDuplicates) {
-                                    $newList = [System.Collections.Generic.List[int]]::new()
-                                    $newList.Add($items.Count - 1)
-                                    $seenIndices[$itemKey] = $newList
+                                    [void]$seen.Add($normalized)
                                 }
                                 $combined = $items -join "`r`n`r`n"
-                                if ([PoeCopyClipboard]::SetClipboardText($combined, 5, 40)) {
-                                    $lastSeq = [PoeCopyClipboard]::GetClipboardSequenceNumber()
+                                if ([PoeCopyClipboardV2]::SetClipboardText($combined, 5, 40)) {
+                                    $lastSeq = [PoeCopyClipboardV2]::GetClipboardSequenceNumber()
                                     $lastWrittenSeq = $lastSeq
                                 }
                                 else {
@@ -665,22 +585,21 @@ function Watch-PoeCopy {
                     }
                 }
             }
-            Start-Sleep -Milliseconds 150
+            Start-Sleep -Milliseconds 100
         }
     }
     finally {
-        $updateSuffix = if ($updatedCount -gt 0) { " (updated $updatedCount)" } else { "" }
         if ($saveToFile) {
-            [PoeCopyClipboard]::WriteColored("`nStopped. Saved $count item(s)$updateSuffix to $outPath", [ConsoleColor]::Yellow)
+            [PoeCopyClipboardV2]::WriteColored("`nStopped. Saved $count item(s) to $outPath", [ConsoleColor]::Yellow)
         }
         else {
             $restoredSuffix = ""
-            if ($combined -and ([PoeCopyClipboard]::GetClipboardSequenceNumber() -ne $lastWrittenSeq)) {
-                if ([PoeCopyClipboard]::SetClipboardText($combined, 5, 40)) {
+            if ($combined -and ([PoeCopyClipboardV2]::GetClipboardSequenceNumber() -ne $lastWrittenSeq)) {
+                if ([PoeCopyClipboardV2]::SetClipboardText($combined, 5, 40)) {
                     $restoredSuffix = " (restored clipboard)"
                 }
             }
-            [PoeCopyClipboard]::WriteColored("`nStopped. Copied $count item(s)$updateSuffix to clipboard$restoredSuffix", [ConsoleColor]::Yellow)
+            [PoeCopyClipboardV2]::WriteColored("`nStopped. Copied $count item(s) to clipboard$restoredSuffix", [ConsoleColor]::Yellow)
         }
     }
 }
