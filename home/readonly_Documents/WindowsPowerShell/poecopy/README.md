@@ -17,7 +17,9 @@ Useful for sharing stash dumps with friends, Discord build-help channels, or AI 
 
 ## Installation
 
-Run this in PowerShell (inspect [`poecopy.ps1`](./poecopy.ps1) first if you prefer):
+You can just copy/download [`poecopy.ps1`](./poecopy.ps1) if you have your PowerShell already set up.
+
+If you're not sure, run this in PowerShell:
 
 ```powershell
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
@@ -92,7 +94,9 @@ Focus the PowerShell window and press:
 
 ## Uninstall
 
-Run this in PowerShell to remove the script, clean up your `$PROFILE` (preserving its encoding), and unload the command from the current session:
+Just delete the script and profile changes you made to load it, obviously.
+
+If you are not sure how to do it, run this:
 
 ```powershell
 Remove-Item -LiteralPath (Join-Path (Split-Path $PROFILE) "poecopy") -Recurse -Force -ErrorAction SilentlyContinue
